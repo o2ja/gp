@@ -29,4 +29,8 @@ npm-debug.log*
 
 # Vercel
 .vercel/
-.claude/
+
+#claude 
+.claude
+.env
+
