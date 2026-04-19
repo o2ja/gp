@@ -1,0 +1,128 @@
+/* src/components/Footer.module.css */
+
+.footer {
+  background: var(--espresso);
+  color: rgba(244,241,232,.65);
+  padding: 5rem 2rem 2rem;
+}
+
+.inner {
+  max-width: 1160px;
+  margin: 0 auto 3rem;
+  display: grid;
+  grid-template-columns: 2fr 1.2fr 1fr 1.2fr;
+  gap: 3rem;
+}
+
+/* Brand */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  color: var(--cream);
+  margin-bottom: 1rem;
+}
+.logoMark {
+  width: 36px; height: 36px;
+  background: var(--olive);
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DM Serif Display', serif;
+  font-size: .9rem;
+  color: var(--white);
+  flex-shrink: 0;
+}
+.logoName { font-family: 'DM Serif Display', serif; font-size: 1rem; color: var(--cream); }
+.logoCity { font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; color: rgba(244,241,232,.4); margin-top: 2px; }
+
+.brandDesc {
+  font-size: .84rem;
+  line-height: 1.7;
+  max-width: 260px;
+  margin-bottom: 1.2rem;
+}
+
+.instaLink {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  font-size: .84rem;
+  color: var(--olive-light);
+  transition: color var(--tr);
+}
+.instaLink:hover { color: var(--cream); }
+
+/* Cols */
+.col h4 {
+  font-family: 'DM Serif Display', serif;
+  color: var(--cream);
+  font-size: 1rem;
+  margin-bottom: 1.2rem;
+}
+.col ul { display: flex; flex-direction: column; gap: .55rem; }
+.col ul li { font-size: .84rem; }
+.col ul li a { transition: color var(--tr); }
+.col ul li a:hover { color: var(--cream); }
+
+.hoursRow {
+  display: flex;
+  justify-content: space-between;
+  gap: .8rem;
+  font-size: .82rem;
+  padding: .2rem 0;
+}
+.time { color: var(--cream); font-weight: 500; }
+
+.address {
+  display: flex;
+  align-items: flex-start;
+  gap: .6rem;
+  font-size: .84rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  transition: color var(--tr);
+}
+.address:hover { color: var(--cream); }
+.address i { margin-top: .2rem; color: var(--olive); }
+
+.emailLink {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  font-size: .82rem;
+  transition: color var(--tr);
+}
+.emailLink:hover { color: var(--cream); }
+.emailLink i { color: var(--olive); }
+
+/* Bottom bar */
+.bottom {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(244,241,232,.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: .78rem;
+}
+.instaBottom {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  color: rgba(244,241,232,.45);
+  transition: color var(--tr);
+}
+.instaBottom:hover { color: var(--olive-light); }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .inner { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .inner { grid-template-columns: 1fr; }
+}

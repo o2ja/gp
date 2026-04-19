@@ -1,0 +1,114 @@
+/* src/components/Careers.module.css */
+
+.careers {
+  padding: 7rem 0;
+  background: var(--cream-dark);
+}
+
+.header { margin-bottom: 3rem; }
+
+.body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+/* Left */
+.intro {
+  color: var(--espresso-mid);
+  line-height: 1.8;
+  font-size: .95rem;
+  margin-bottom: .9rem;
+}
+
+.applyBox {
+  margin-top: 2rem;
+  padding: 1.8rem;
+  background: var(--white);
+  border-radius: 8px;
+  border: 1px solid rgba(47,42,38,.08);
+  display: flex;
+  flex-direction: column;
+  gap: .7rem;
+  box-shadow: 0 4px 20px var(--shadow-sm);
+}
+.applyText  { font-size: .8rem; color: var(--espresso-dim); text-transform: uppercase; letter-spacing: .1em; font-weight: 600; }
+.applyEmail {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.05rem;
+  color: var(--brown);
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  transition: color var(--tr);
+}
+.applyEmail:hover { color: var(--olive-dim); }
+
+/* Right */
+.rolesLabel {
+  font-size: .72rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--espresso-dim);
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.roleCard {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  background: var(--white);
+  border-radius: 8px;
+  border: 1px solid rgba(47,42,38,.08);
+  margin-bottom: .7rem;
+  transition: var(--tr);
+  box-shadow: 0 2px 12px var(--shadow-sm);
+}
+.roleCard:hover {
+  border-color: var(--olive);
+  transform: translateX(4px);
+}
+
+.roleIcon {
+  width: 40px; height: 40px;
+  background: var(--cream-dark);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--olive);
+  font-size: .95rem;
+  flex-shrink: 0;
+}
+.roleTitle { font-weight: 600; font-size: .92rem; color: var(--espresso); }
+.roleType  { font-size: .76rem; color: var(--espresso-dim); margin-top: .1rem; }
+.roleBtn {
+  margin-left: auto;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--cream-dark);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--espresso-dim);
+  font-size: .8rem;
+  transition: var(--tr);
+}
+.roleCard:hover .roleBtn { background: var(--olive); color: var(--white); }
+
+.specNote {
+  font-size: .78rem;
+  color: var(--espresso-dim);
+  margin-top: .5rem;
+  font-style: italic;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .body { grid-template-columns: 1fr; gap: 2.5rem; }
+}

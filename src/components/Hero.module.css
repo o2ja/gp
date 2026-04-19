@@ -1,0 +1,190 @@
+/* src/components/Hero.module.css */
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  overflow: hidden;
+}
+
+/* ── Left side (60%) ──────────────────────────────────────── */
+.left {
+  flex: 0 0 60%;
+  background: var(--cream);
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+/* Subtle diagonal accent line */
+.left::after {
+  content: '';
+  position: absolute;
+  right: 0; top: 15%; bottom: 15%;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, rgba(47,42,38,0.1), transparent);
+}
+
+.content {
+  padding: 9rem 3rem 5rem 4rem;
+  width: 100%;
+  max-width: 640px;
+}
+
+/* ── Typography ───────────────────────────────────────────── */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  animation: fadeSlideDown .7s ease both;
+}
+.eyebrowDot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--olive);
+  flex-shrink: 0;
+}
+
+.headline {
+  color: var(--espresso);
+  margin: 1rem 0 1.6rem;
+  line-height: 0.95;
+  animation: fadeSlideDown .85s .12s ease both;
+}
+.headline em {
+  color: var(--olive);
+  font-style: italic;
+}
+
+.sub {
+  max-width: 420px;
+  color: var(--espresso-mid);
+  font-size: 1rem;
+  line-height: 1.8;
+  margin-bottom: 2.4rem;
+  font-weight: 300;
+  animation: fadeSlideDown 1s .24s ease both;
+}
+
+.ctas {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  animation: fadeSlideDown 1s .36s ease both;
+}
+
+/* ── Hours strip ──────────────────────────────────────────── */
+.hoursStrip {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin-top: 4rem;
+  flex-wrap: wrap;
+  animation: fadeSlideDown 1s .5s ease both;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(47,42,38,0.08);
+}
+.hoursItem {
+  font-size: .76rem;
+  color: var(--espresso-dim);
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+.hoursItem span { color: var(--espresso-mid); font-weight: 500; }
+.hoursItem i    { color: var(--olive); }
+.hoursDivider   { width: 1px; height: 16px; background: rgba(47,42,38,.12); }
+
+/* ── Right side — parallax container ─────────────────────── */
+.right {
+  flex: 0 0 40%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Gradient overlay for blend with left panel */
+.right::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(244,241,232,0.15) 0%, transparent 20%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Vignette */
+.right::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(15,13,11,0.3) 0%, transparent 40%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.windowImg {
+  position: absolute;
+  inset: -5%; /* slightly oversized for parallax room */
+  width: 110%;
+  height: 110%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.12s ease-out;
+  will-change: transform;
+}
+
+/* ── Floating badge overlay ───────────────────────────────── */
+.heroBadge {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 2rem;
+  z-index: 2;
+  background: rgba(15,13,11,0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  padding: 0.9rem 1.2rem;
+  color: var(--cream);
+  animation: fadeSlideUp 1s 0.7s ease both;
+  opacity: 0;
+}
+.heroBadge.vis { opacity: 1; }
+.heroBadgeLabel {
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--olive);
+  margin-bottom: 0.25rem;
+}
+.heroBadgeName {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1rem;
+  color: var(--cream);
+}
+.heroBadgeSub {
+  font-size: 0.72rem;
+  color: rgba(244,241,232,0.5);
+  margin-top: 0.15rem;
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .hero { flex-direction: column; min-height: auto; }
+  .left { flex: none; width: 100%; }
+  .left::after { display: none; }
+  .content { padding: 8rem 2rem 3rem; }
+  .right {
+    flex: none; width: 100%;
+    height: 55vw; min-height: 280px; max-height: 420px;
+    position: relative;
+  }
+  .windowImg { inset: 0; width: 100%; height: 100%; }
+  .heroBadge { left: 1.5rem; bottom: 1.5rem; }
+}
+
+@media (max-width: 600px) {
+  .hoursStrip { flex-direction: column; align-items: flex-start; gap: .5rem; }
+  .hoursDivider { display: none; }
+  .content { padding: 7rem 1.5rem 2.5rem; }
+  .right { height: 60vw; }
+}
